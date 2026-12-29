@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build MOON NERD (4-IN-1) Firmware for M-VAVE FM-1 (build/moonnerd.fwsc, FM-1_724)
+# Build MOON NERD (4-IN-1) Firmware for M-VAVE FM-1 (build/moonnerd.fwsc, FM-1_743)
 set -e
 
 TC="${JIELI_TOOLCHAIN:?JIELI_TOOLCHAIN must point at the JieLi Linux x86-64 toolchain}"
@@ -113,8 +113,8 @@ $CC -Os -ffunction-sections -fno-builtin -DLDR_SLOT_SWITCH=1 -Wall -Wno-unused-f
 "$TC/common/bin/objcopy" -O binary -j .text "$OUT/loader.elf" "$OUT/loader.bin"
 python3 "$ROOT/tools/pack_ota.py" "$OUT/loader.bin" "$OUT/ota.bin"
 
-echo "[6/6] Packaging build/moonnerd.fwsc (FM-1_724)..."
-AC79_SDK="$SDK" python3 "$BSP/tools/fm1pkg.py" "$OUT/moonnerd.bin" "$OUT/ota.bin" "$ROOT/build/moonnerd.fwsc" --product FM-1_724
+echo "[6/6] Packaging build/moonnerd.fwsc (FM-1_743)..."
+AC79_SDK="$SDK" python3 "$BSP/tools/fm1pkg.py" "$OUT/moonnerd.bin" "$OUT/ota.bin" "$ROOT/build/moonnerd.fwsc" --product FM-1_743
 cp "$OUT/moonnerd.bin" "$ROOT/build/moonnerd.bin"
 (cd "$ROOT/build" && sha256sum moonnerd.fwsc > moonnerd.fwsc.sha256)
 echo "Done: $ROOT/build/moonnerd.fwsc"
